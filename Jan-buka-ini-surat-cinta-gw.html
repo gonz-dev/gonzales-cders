@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Tasya</title>
+<style>
+  #nextBtn { opacity:0; pointer-events:none; }
+  #nextBtn.show {
+    display:block !important;
+    opacity:1 !important;
+    pointer-events:auto !important;
+  }
+  
+  #nextBtn {
+    position:fixed; left:50%; bottom:28px; z-index:50;
+    transform:translate(-50%, 20px);
+  }
+  #page1:has(.envelope.open) > h1,
+  #page1:has(.envelope.open) > p {
+    transform:translateY(-85px);
+  }
+  
+  
+  #page2 { max-height:100dvh; overflow-y:auto; padding:16px 20px 30px; }
+  .photo { height:220px; }
+  #ascii { font-size:7px; line-height:7px; }
+  .name { font-size:30px; margin-top:6px; }
+  .msg { font-size:16px; }
+  
+    .wa-btn {
+    display:inline-flex; align-items:center; gap:10px;
+    margin-bottom:14px; padding:6px 20px 6px 6px;
+    background:#fff; color:#128c4a; font-size:16px; font-weight:bold;
+    text-decoration:none; border-radius:999px;
+    box-shadow:0 8px 20px rgba(0,0,0,.4);
+  }
+  .wa-logo {
+    width:38px; height:38px; border-radius:50%;
+    background:#25d366; display:grid; place-items:center;
+  }
+  .wa-logo img { width:22px; height:22px; }
+  .wa-btn:active { transform:scale(.96); }
+  
+  #ascii {
+    font-family:monospace; font-size:7.5px; line-height:7.5px;
+    letter-spacing:1px; text-align:left; width:max-content; margin:0 auto;
+    text-shadow:0 0 6px currentColor; animation:float 2.4s ease-in-out infinite;
+  }
+    * { margin:0; padding:0; box-sizing:border-box; font-family:Georgia, serif; }
+  body {
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    background:
+      linear-gradient(rgba(20,5,40,.62), rgba(20,5,40,.62)),
+      url("https://cdn.phototourl.com/anon/2026-12-18-111c4629-d559-4ea1-a89c-0dded5604232.webp") center / cover no-repeat fixed;
+    padding:20px; overflow:hidden;
+  }
+  .card { text-align:center; color:#fff; max-width:420px; width:100%; }
+  h1 { font-size:30px; margin-bottom:10px; text-shadow:0 2px 8px rgba(0,0,0,.6); }
+  p.sub { font-size:17px; margin-bottom:28px; text-shadow:0 1px 6px rgba(0,0,0,.7); }
+
+  .envelope {
+    position:relative; width:300px; height:200px; margin:0 auto; cursor:pointer;
+    background:#f7e7ce; border-radius:10px; box-shadow:0 15px 35px rgba(0,0,0,.45);
+    transition:transform .3s;
+  }
+  .envelope:active { transform:scale(.97); }
+  .envelope::before {
+    content:""; position:absolute; inset:0; border-radius:10px;
+    background:linear-gradient(160deg,transparent 49%,#e8d3ae 50%),
+               linear-gradient(-160deg,transparent 49%,#e8d3ae 50%);
+  }
+  .flap {
+    position:absolute; top:0; left:0; width:100%; height:100px;
+    background:#e0c491; clip-path:polygon(0 0,100% 0,50% 100%);
+    transform-origin:top; transition:transform .8s; z-index:3; border-radius:10px 10px 0 0;
+  }
+  .seal {
+    position:absolute; top:78px; left:50%; transform:translateX(-50%);
+    width:52px; height:52px; border-radius:50%; background:#c0392b; z-index:4;
+    display:flex; align-items:center; justify-content:center; font-size:24px;
+    box-shadow:0 4px 10px rgba(0,0,0,.35); transition:opacity .4s;
+  }
+    .letter {
+    position:absolute; left:14px; right:14px; top:12px; z-index:2;
+    color:#333; border-radius:4px; padding:20px 18px 20px 34px;
+    transition:transform 1s .3s; max-height:176px; overflow:hidden;
+   background-attachment:local, local; 
+    background:
+      linear-gradient(90deg, transparent 24px, rgba(224,49,49,.55) 24px, rgba(224,49,49,.55) 26px, transparent 26px),
+      repeating-linear-gradient(#fff8e1 0 27px, #bcd7f5 27px 28px);
+    box-shadow:0 6px 18px rgba(0,0,0,.3);
+    transform:rotate(-1deg);
+  }
+    .paper-name {
+    text-align:left; font-size:13px; font-weight:bold; color:#555;
+    margin-bottom:6px; letter-spacing:.5px;
+    }
+  .letter h2 { font-size:21px; margin-bottom:10px; color:#6b21a8; }
+     .letter p { font-size:16px; line-height:28px; }
+  .open .flap { transform:rotateX(180deg); z-index:1; }
+  .open .seal { opacity:0; }
+    .envelope::before, .flap, .seal { pointer-events:none; }
+  .open .letter {
+    max-height:320px;
+    overflow-y:auto;
+    touch-action:pan-y;
+    background-attachment:local, local;
+    -webkit-overflow-scrolling:touch;
+  }
+    .open .letter {
+    transform:translateY(-90px);
+    max-height:320px;
+    overflow-y:auto;
+    text-align:left;
+    box-shadow:0 12px 28px rgba(0,0,0,.4);
+    -webkit-overflow-scrolling:touch;
+    }
+  
+  button {
+    margin-top:150px; padding:14px 42px; font-size:18px; font-weight:bold;
+    border:none; border-radius:999px; background:#fff; color:#6b21a8;
+    cursor:pointer; box-shadow:0 8px 20px rgba(0,0,0,.4); display:none;
+  }
+  button:active { transform:scale(.96); }
+
+  #page2 { display:none; }
+  .photo {
+    width:230px; height:290px; object-fit:cover; border-radius:18px;
+    border:5px solid #fff; box-shadow:0 15px 35px rgba(0,0,0,.5); margin-bottom:18px;
+  }
+    #bouquet { position:relative; width:300px; height:340px; margin:0 auto; animation:float 2.4s ease-in-out infinite; }
+  .rose {
+    position:absolute; border-radius:50%;
+    box-shadow:inset 0 0 12px rgba(0,0,0,.45), 0 4px 10px rgba(0,0,0,.35);
+  }
+  .rose::after {
+    content:""; position:absolute; inset:22%; border-radius:50%;
+    background:repeating-radial-gradient(circle, transparent 0 5px, rgba(127,29,45,.55) 6px 7px);
+  }
+  .leaf {
+    position:absolute; width:44px; height:20px; background:linear-gradient(90deg,#1b4332,#40916c);
+    border-radius:100% 0 100% 0; z-index:0;
+  }
+  .wrap {
+    position:absolute; left:50%; bottom:0; transform:translateX(-50%);
+    width:190px; height:150px; z-index:5;
+    background:linear-gradient(160deg,#f7e7ce,#e0c491);
+    clip-path:polygon(0 0,100% 0,62% 100%,38% 100%);
+  }
+  .ribbon { position:absolute; left:50%; bottom:52px; transform:translateX(-50%); z-index:6; font-size:34px; }
+  .name { font-size:28px; font-weight:bold; margin-top:6px; text-shadow:0 2px 8px rgba(0,0,0,.7); }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .msg {
+    background:rgba(0,0,0,.55); border-radius:16px; padding:20px;
+    font-size:18px; line-height:1.7; margin-top:16px;
+  }
+  .from { margin-top:14px; font-size:16px; text-shadow:0 1px 6px rgba(0,0,0,.7); }
+</style>
+</head>
+<body>
+
+<div class="card" id="page1">
+  <h1>Untuk Tasya ✨</h1>
+  <p class="sub">Ada surat buat kamu, baca suratnya ya sayang</p>
+
+  <div class="envelope" id="envelope" onclick="openLetter(event)">
+    <div class="letter">
+      <div class="paper-name">Tasya 🫶 Gonzales</div>
+      <h2>Hai Tasya💐,</h2>
+      <p>
+
+ Tasya💐,
+ Aku gak pernah nyangka,
+ ada satu nama yang bisa bikin hati aku tenang sekaligus deg-degan.
+ Nama itu ya kamu, Tasya.
+
+ Sejak ada kamu,
+ hari-hari aku yang biasa aja jadi berasa spesial.
+ Chat receh sama kamu aja udah bisa bikin aku senyum-senyum sendiri kayak orang gila.
+
+ Tasya, kamu tuh bukan cuma pacar buat aku,
+ kamu tuh tempat pulang aku.
+ Kalau dunia lagi capek, cukup denger suara kamu aja, rasanya udah cukup.
+
+ Aku gak janji bakal jadi cowok paling sempurna,
+ tapi aku janji bakal selalu ada buat kamu,
+ di saat kamu seneng, apalagi di saat kamu sedih.
+
+ Kalau nanti kita berantem, jangan pergi jauh ya, Tasya.
+ Tetep di sini, genggam tangan aku,
+ kita beresin bareng-bareng, jangan saling diem.
+
+ Aku sayang banget sama kamu, Tasya.
+ Hari ini, besok, dan seterusnya,
+ aku mau tetep jadi orang yang bikin kamu ngerasa paling disayang.</p>
+    </div>
+    <div class="flap"></div>
+    <div class="seal">🌸</div>
+  </div>
+
+  <button id="nextBtn" onclick="nextPage()">Next ➜</button>
+</div>
+
+<div class="card" id="page2">   <a class="wa-btn" href="https://wa.me/6283131667945" target="_blank">
+    <span class="wa-logo"><img src="https://cdn.simpleicons.org/whatsapp/white" alt="WA"></span>
+    <span>Chat dengan Gonzales</span>
+  </a>
+  
+  <img class="photo" src="https://cdn.phototourl.com/anon/2026-12-18-111c4629-d559-4ea1-a89c-0dded5604232.webp" alt="Tasya">
+ 
+
+  <pre id="ascii"></pre>
+  <div class="name">Tasya 🌸</div>
+  <div class="msg">Bingkisan bunga ini buat kamu, Tasya.<br>Terima kasih ya!</div>
+  <p class="from">— dari Gonzales —</p>
+  <a class="wa-btn" href="https://wa.me/6283131667945" target="_blank">💬 Chat dengan Gonzales</a>
+<audio id="musik" src="https://videotourl.com/audio/1797591435357-f2c9c833-8eba-4e05-91ca-15b58a62b78e.mp3" loop></audio>
+  
+<script>
+
+    const bunga = [
+    { x:14, y:10, r:6, c:'#ff2e4d' },
+    { x:26, y:6,  r:6, c:'#3b82f6' },
+    { x:38, y:6,  r:6, c:'#f8fafc' },
+    { x:50, y:10, r:6, c:'#ff8fab' },
+    { x:20, y:16, r:5, c:'#ffd60a' },
+    { x:32, y:13, r:6, c:'#ff5d8f' },
+    { x:44, y:16, r:5, c:'#60a5fa' },
+  ];
+  function jarakGaris(x, y, x1, y1, x2, y2) {
+    const dx = x2 - x1, dy = y2 - y1;
+    const t = Math.max(0, Math.min(1, ((x - x1) * dx + (y - y1) * dy) / (dx * dx + dy * dy)));
+    return Math.hypot(x - (x1 + t * dx), y - (y1 + t * dy));
+  }
+  let hasil = '';
+  for (let y = 0; y < 48; y++) {
+    for (let x = 0; x < 64; x++) {
+      let warna = null;
+      for (const b of bunga) {
+        if (jarakGaris(x, y, b.x, b.y, 32, 38) < 0.8 && y > b.y) warna = '#22c55e';
+      }
+      if (y >= 24 && y <= 32 && Math.abs(x - 32) < (y - 18)) {
+        if (Math.random() < 0.35) warna = '#16a34a';
+      }
+      for (const b of bunga) {
+        const d = Math.hypot((x - b.x) / 1.35, y - b.y);
+        if (d < b.r) warna = d < 1.8 ? '#facc15' : b.c;
+      }
+      if (y >= 36) {
+        const lebar = 14 - (y - 36) * 0.65;
+        if (Math.abs(x - 32) < lebar) warna = Math.abs(x - 32) < 2 ? '#e11d48' : '#d6a94f';
+      }
+      hasil += warna
+        ? `<span style="color:${warna}">${Math.random() < 0.5 ? '0' : '1'}</span>`
+        : ' ';
+    }
+    hasil += '\n';
+  }
+  document.getElementById('ascii').innerHTML = hasil;
+  
+  function openLetter(e) {
+  const env = document.getElementById('envelope');
+  const btn = document.getElementById('nextBtn');
+  if (env.classList.contains('open') && e.target.closest('.letter')) return;
+  const buka = env.classList.toggle('open');
+  if (buka) {
+    document.getElementById('musik').play().catch(() => {});
+        setTimeout(() => { if (env.classList.contains('open')) { btn.classList.add('show'); btn.style.opacity = '1'; btn.style.pointerEvents = 'auto'; } }, 600);
+  } else {
+        btn.classList.remove('show'); btn.style.opacity = '0'; btn.style.pointerEvents = 'none';
+  }
+  }
+  
+  function nextPage() {
+    document.getElementById('page1').style.display = 'none';
+    document.getElementById('page2').style.display = 'block';
+  }
+
+  
+</script>
+</body>
+</html>
